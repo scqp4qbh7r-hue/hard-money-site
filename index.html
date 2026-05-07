@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hard Money · BTC vs Fiat in an AI-Deflationary Regime</title>
+    <meta
+      name="description"
+      content="An essay and interactive model on what happens to a fiat saver, and a Bitcoin saver, in an age of AI-driven productivity deflation and central bank monetary expansion."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2A900'/%3E%3Cpath d='M21.5 14.2c.3-2.1-1.3-3.3-3.5-4l.7-2.9-1.7-.4-.7 2.8c-.5-.1-.9-.2-1.4-.3l.7-2.8L13.9 6l-.7 2.9-1.1-.3-2.4-.6-.5 1.9s1.3.3 1.3.3c.7.2.8.6.8 1l-.8 3.2c0 .1.1.1.1.2 0 0-.1 0-.1-.1L9.4 19c0 .2-.3.5-.7.4 0 0-1.3-.3-1.3-.3l-.9 2 2.3.6c.4.1.9.2 1.3.3l-.7 2.9 1.7.4.7-2.9c.5.1.9.2 1.4.3l-.7 2.9 1.7.4.7-2.9c2.9.5 5.1.3 6-2.3.7-2.1-.1-3.3-1.6-4.1 1.1-.3 1.9-1 2.2-2.5zm-3.9 5.5c-.5 2.1-4.1.9-5.3.7l1-3.9c1.2.3 4.9.9 4.3 3.2zm.5-5.5c-.5 1.9-3.5.9-4.5.7l.9-3.5c1 .2 4.1.7 3.6 2.8z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="Hard Money home">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect width="32" height="32" rx="7" fill="currentColor" opacity=".1" />
+          <path
+            d="M8 24V8h7.2c3.1 0 5.2 1.5 5.2 4.2 0 1.7-.9 2.9-2.4 3.4 1.9.4 3 1.7 3 3.8 0 2.9-2.2 4.6-5.6 4.6H8zm3-9.6h3.4c1.5 0 2.4-.6 2.4-1.9s-.9-1.9-2.4-1.9H11v3.8zm0 6.7h3.8c1.7 0 2.7-.7 2.7-2s-1-2-2.7-2H11v4z"
+            fill="currentColor"
+          />
+          <line x1="13" y1="4" x2="13" y2="28" stroke="currentColor" stroke-width="1.5" />
+          <line x1="17" y1="4" x2="17" y2="28" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Hard Money</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#deflations">Deflations</a>
+        <a href="#m2gdp">M2 &amp; GDP</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#model">Model</a>
+        <button data-theme-toggle aria-label="Toggle theme"></button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============== HERO ============== -->
+      <section class="hero">
+        <p class="eyebrow">An essay &amp; interactive model</p>
+        <h1>
+          Two opposing currents — <em>productivity</em> pulling prices down,
+          <em>monetary policy</em> pushing them up.
+        </h1>
+        <p class="lede">
+          Artificial intelligence is on track to deliver the largest sustained
+          fall in the cost of producing goods and services since the late
+          1800s. Central banks, committed to a positive inflation target and
+          tasked with financing growing deficits, will resist that fall by
+          expanding the money supply. This site explains what that collision
+          means for a saver, and lets you simulate it.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#model">Open the model</a>
+          <a class="btn-ghost" href="#deflations">Read the thesis</a>
+        </div>
+
+        <ol class="toc">
+          <li><a href="#deflations"><span class="toc-num">01</span><span class="toc-text">The two kinds of deflation</span></a></li>
+          <li><a href="#m2gdp"><span class="toc-num">02</span><span class="toc-text">M2, GDP, and the modern monetary regime</span></a></li>
+          <li><a href="#forecast"><span class="toc-num">03</span><span class="toc-text">A 20-year price scenario for Bitcoin</span></a></li>
+          <li><a href="#model"><span class="toc-num">04</span><span class="toc-text">The model — move the dials</span></a></li>
+          <li><a href="#math"><span class="toc-num">05</span><span class="toc-text">The math</span></a></li>
+          <li><a href="#faq"><span class="toc-num">06</span><span class="toc-text">Glossary &amp; FAQ</span></a></li>
+        </ol>
+      </section>
+
+      <!-- ============== TWO DEFLATIONS ============== -->
+      <section id="deflations" class="essay">
+        <header class="essay-head">
+          <p class="section-num">01 — The two kinds of deflation</p>
+          <h2>Not all falling prices look alike. One terrifies central banks. The other quietly creates wealth.</h2>
+        </header>
+
+        <p class="lead-para">
+          When economists say "deflation," they usually mean the
+          <em>bad</em> kind: a self-reinforcing collapse in demand where
+          consumers defer purchases, businesses cut wages, debt becomes harder
+          to service, and prices and output spiral down together. But there is
+          a second, very different kind of deflation — the kind driven by
+          productivity. It is what happens when the supply curve shifts right
+          faster than the demand curve. Same dollars, more goods, lower
+          prices. It is unambiguously good for the consumer who holds the
+          dollars.
+        </p>
+
+        <div class="duo-grid">
+          <article class="duo-card duo-bad">
+            <p class="duo-tag">Demand-driven</p>
+            <h3>The deflation central banks fear</h3>
+            <p>
+              Caused by a collapse in spending, lending, or both. The money
+              supply contracts. Nominal incomes fall, but debts are fixed in
+              dollars, so the real burden of debt grows. Businesses lay off
+              workers, who then spend less, which forces more layoffs.
+            </p>
+            <ul class="duo-list">
+              <li>
+                <span>1930s United States</span>
+                <span class="num">M2 fell ~30%</span>
+              </li>
+              <li>
+                <span>1990s–2010s Japan</span>
+                <span class="num">Two lost decades</span>
+              </li>
+              <li>
+                <span>2008–09 global crisis</span>
+                <span class="num">Deflation scare</span>
+              </li>
+            </ul>
+            <p class="duo-foot">
+              Source: <a href="https://www.federalreservehistory.org/essays/great-depression" target="_blank" rel="noopener">Federal Reserve History — Great Depression</a>.
+            </p>
+          </article>
+
+          <article class="duo-card duo-good">
+            <p class="duo-tag">Supply-driven · the model's premise</p>
+            <h3>The deflation that quietly enriches savers</h3>
+            <p>
+              Caused by genuine productivity — better tools, better processes,
+              better technology. Output per hour rises faster than the money
+              supply. The same dollar simply buys more. Wages do not have to
+              fall; in fact they tend to rise in real terms. This is the
+              deflation that semiconductors have delivered for sixty years and
+              that AI is now beginning to deliver across the broader economy.
+            </p>
+            <ul class="duo-list">
+              <li>
+                <span>1865–1900 United States</span>
+                <span class="num">M2 +5–6% / yr · prices −1–2%</span>
+              </li>
+              <li>
+                <span>Semiconductors, 1971–today</span>
+                <span class="num">~30%/yr cost decline</span>
+              </li>
+              <li>
+                <span>SaaS &amp; AI inference</span>
+                <span class="num">10× cheaper / 18 mo</span>
+              </li>
+            </ul>
+            <p class="duo-foot">
+              Source: <a href="https://www.nber.org/books-and-chapters/monetary-history-united-states-1867-1960" target="_blank" rel="noopener">Friedman &amp; Schwartz, <em>A Monetary History</em> (NBER)</a>.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p class="callout-eyebrow">Why this distinction matters</p>
+          <p>
+            The Federal Reserve's mandate explicitly targets +2% headline
+            CPI per year — including periods of strong productivity growth.
+            That means in a regime of supply-driven deflation, the Fed is not
+            allowing prices to fall. It is expanding the money supply enough to
+            offset productivity gains and still produce a small positive
+            inflation reading. The model on this page treats those as two
+            separate dials: <em>d</em> for goods-deflation, <em>m</em> for
+            monetary expansion.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============== M2 & GDP ============== -->
+      <section id="m2gdp" class="essay essay-alt">
+        <header class="essay-head">
+          <p class="section-num">02 — M2, GDP, and the modern monetary regime</p>
+          <h2>Two numbers describe the entire scoreboard. Knowing which one is growing faster tells you what's happening to your savings.</h2>
+        </header>
+
+        <div class="def-grid">
+          <article class="def-card">
+            <p class="def-letter">GDP</p>
+            <p class="def-name">Gross Domestic Product</p>
+            <p class="def-formula">GDP = C + I + G + (X − M)</p>
+            <p class="def-body">
+              The total dollar value of everything an economy produces in a
+              year. Consumption (~68% of US GDP), investment, government
+              spending, and net exports. US nominal GDP for 2025 is on track
+              for ~$30.5 trillion; global GDP is ~$115 trillion.
+            </p>
+            <p class="def-source">
+              <a href="https://www.bea.gov/data/gdp/gross-domestic-product" target="_blank" rel="noopener">US BEA</a> · <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD" target="_blank" rel="noopener">World Bank (global)</a>
+            </p>
+          </article>
+
+          <article class="def-card">
+            <p class="def-letter">M2</p>
+            <p class="def-name">Broad money supply</p>
+            <p class="def-formula">M2 = cash + checking + savings + small CDs + money funds</p>
+            <p class="def-body">
+              The total stock of dollars sitting in the economy that can be
+              spent without much friction. US M2 is about $22 trillion; global
+              M2 is roughly $108 trillion. M2 is what the Federal Reserve
+              expands or contracts when it conducts monetary policy.
+            </p>
+            <p class="def-source">
+              <a href="https://fred.stlouisfed.org/series/M2SL" target="_blank" rel="noopener">FRED M2SL</a> · <a href="https://tradingeconomics.com/world/money-supply-m2" target="_blank" rel="noopener">Trading Economics (global)</a>
+            </p>
+          </article>
+
+          <article class="def-card def-card-ratio">
+            <p class="def-letter">M2 / GDP</p>
+            <p class="def-name">The monetisation ratio</p>
+            <p class="def-formula">≈ 0.73 (US, 2025)</p>
+            <p class="def-body">
+              How many dollars exist for every dollar of annual output. Sat
+              near 0.5 for most of the 20th century. Crossed 0.9 during the
+              2020–21 COVID expansion. The trajectory of this ratio is the
+              cleanest single picture of "how hard is the dollar working."
+            </p>
+            <p class="def-source">
+              <a href="https://fred.stlouisfed.org/graph/?g=1aMqf" target="_blank" rel="noopener">FRED · M2 / GDP</a>
+            </p>
+          </article>
+        </div>
+
+        <h3 class="essay-h3">A picture of the ratio</h3>
+        <div class="m2gdp-chart-card">
+          <div class="m2gdp-chart-wrap">
+            <canvas id="m2gdp-chart" aria-label="US M2 versus GDP, 1985 to 2025"></canvas>
+          </div>
+          <p class="chart-note">
+            US M2 (turquoise) and nominal GDP (gold), indexed to 1985 = 100.
+            Through the 1990s the two grew together. Since the 2008 financial
+            crisis — and especially through 2020 — M2 has run meaningfully
+            ahead of output. Series indexed from <a href="https://fred.stlouisfed.org/series/M2SL" target="_blank" rel="noopener">FRED M2SL</a> and <a href="https://fred.stlouisfed.org/series/GDP" target="_blank" rel="noopener">FRED GDP</a>.
+          </p>
+        </div>
+
+        <div class="essay-prose">
+          <p>
+            In the steady state of a productive, growing economy, you would
+            expect M2 and GDP to grow at roughly similar rates. When M2 grows
+            faster than nominal GDP, each dollar is chasing a smaller slice of
+            output — that is the textbook recipe for inflation. When M2 grows
+            far faster than real output but headline CPI stays calm, the extra
+            dollars usually surface in asset prices: real estate, equities,
+            and now Bitcoin.
+          </p>
+          <p>
+            The model assumes <em>m</em> ≈ 7%, the post-2008 long-run average
+            for US M2 growth. Pre-2008 it was closer to 6%. During 2020–21 it
+            briefly touched 25%. The slider lets you swap in whichever regime
+            you find most plausible.
+          </p>
+        </div>
+
+        <aside class="quick-fact">
+          <p class="quick-fact-label">Why M2 doesn't fall to zero in a deflation</p>
+          <p>
+            Productivity-driven deflation does not require a contracting
+            money supply. M2 keeps growing — perhaps at 5% instead of 7% — but
+            the cost of producing goods falls faster, so headline CPI prints
+            negative. The 1865–1900 US economy is the canonical example: M2
+            grew roughly 5–6% per year while wholesale prices fell 1–2% per
+            year, and real wages rose substantially.
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============== 20Y FORECAST ============== -->
+      <section id="forecast" class="essay">
+        <header class="essay-head">
+          <p class="section-num">03 — A 20-year price scenario for Bitcoin</p>
+          <h2>If the regime above persists for two decades, where does Bitcoin trade?</h2>
+        </header>
+
+        <p class="lead-para">
+          A serious 20-year answer is not a single number. It is a probability
+          distribution over four very different worlds: one where Bitcoin
+          fails to mature beyond a digital gold substitute, one where it
+          captures the share of global savings I think most reasonable, one
+          where it becomes the world's reserve asset, and one where it goes
+          to zero. The base case below probability-weights to roughly
+          <strong>$10–14 million per coin</strong>, in 2025 dollars.
+        </p>
+
+        <div class="scenario-table">
+          <div class="scenario-row scenario-head">
+            <div>Scenario</div>
+            <div>Capture rate</div>
+            <div>Total market cap</div>
+            <div>Price per BTC</div>
+            <div>Probability</div>
+          </div>
+          <div class="scenario-row scenario-bear">
+            <div><strong>Bear</strong> · gold substitute only</div>
+            <div>Match physical gold</div>
+            <div>~$45T</div>
+            <div class="num">~$2.1M</div>
+            <div class="prob">25%</div>
+          </div>
+          <div class="scenario-row scenario-base">
+            <div><strong>Base</strong> · global reserve asset</div>
+            <div>50% of gold + 1% of global wealth</div>
+            <div>$190–250T</div>
+            <div class="num accent">~$10–12M</div>
+            <div class="prob">50%</div>
+          </div>
+          <div class="scenario-row scenario-bull">
+            <div><strong>Bull</strong> · digital reserve standard</div>
+            <div>5–8% of global wealth</div>
+            <div>$700T – $1.5Q</div>
+            <div class="num">~$33–70M</div>
+            <div class="prob">20%</div>
+          </div>
+          <div class="scenario-row scenario-tail">
+            <div><strong>Tail</strong> · failure</div>
+            <div>—</div>
+            <div>—</div>
+            <div class="num">~$0</div>
+            <div class="prob">5%</div>
+          </div>
+        </div>
+
+        <div class="essay-prose">
+          <h3 class="essay-h3">How the base case is built</h3>
+          <p>
+            Total global wealth is approximately <a href="https://www.ubs.com/global/en/family-office-uhnw/reports/global-wealth-report.html" target="_blank" rel="noopener">$470–500 trillion</a> across cash, equities, real estate, bonds, and gold. The above-ground gold market is roughly <a href="https://www.gold.org/goldhub/data/above-ground-stocks" target="_blank" rel="noopener">$22 trillion</a>. Bitcoin's current market capitalisation is ~$2 trillion, or ~0.4% of global wealth.
+          </p>
+          <p>
+            The base case assumes Bitcoin captures roughly half of gold's
+            store-of-value role plus a one-percent allocation across global
+            wealth — a level several large allocators (Stan Druckenmiller,
+            Paul Tudor Jones, BlackRock) already hold publicly. That arrives
+            at a $200T-class market cap and a $10M coin in 2025 dollars,
+            implying a ~20% nominal CAGR from today.
+          </p>
+          <p>
+            The probability-weighted expected value is <strong>~$11.6M</strong>
+            per coin (0.25 × $2.1M + 0.50 × $11M + 0.20 × $50M + 0.05 × $0).
+            That is a Kelly-style expected value, not a forecast. The model
+            in section 04 lets you run any single CAGR you find defensible.
+          </p>
+        </div>
+
+        <div class="cap-bars">
+          <p class="cap-bars-label">Comparable asset classes today, $T</p>
+          <ul class="bar-list">
+            <li>
+              <span class="bar-name">Global equities</span>
+              <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
+              <span class="bar-num">$120T</span>
+            </li>
+            <li>
+              <span class="bar-name">Global real estate</span>
+              <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
+              <span class="bar-num">$330T</span>
+            </li>
+            <li>
+              <span class="bar-name">Global bonds</span>
+              <span class="bar-track"><span class="bar-fill" style="width: 95%"></span></span>
+              <span class="bar-num">$140T</span>
+            </li>
+            <li>
+              <span class="bar-name">Above-ground gold</span>
+              <span class="bar-track"><span class="bar-fill bar-gold" style="width: 18%"></span></span>
+              <span class="bar-num">$22T</span>
+            </li>
+            <li>
+              <span class="bar-name">Bitcoin (today)</span>
+              <span class="bar-track"><span class="bar-fill bar-btc" style="width: 1.6%"></span></span>
+              <span class="bar-num">$2T</span>
+            </li>
+            <li>
+              <span class="bar-name">Bitcoin (base 2046)</span>
+              <span class="bar-track"><span class="bar-fill bar-btc-future" style="width: 100%"></span></span>
+              <span class="bar-num">$200T+</span>
+            </li>
+          </ul>
+          <p class="chart-note">
+            Bars saturate at $300T for visual scale. Sources: <a href="https://data.worldbank.org/indicator/CM.MKT.LCAP.CD" target="_blank" rel="noopener">World Bank equities</a>, <a href="https://www.savills.com/research_articles/255800/367781-0" target="_blank" rel="noopener">Savills global real estate</a>, <a href="https://www.sifma.org/resources/research/research-quarterly-fixed-income/" target="_blank" rel="noopener">SIFMA fixed income</a>, <a href="https://www.gold.org/goldhub/data/above-ground-stocks" target="_blank" rel="noopener">World Gold Council</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============== MODEL (Calculator) ============== -->
+      <section id="model-intro" class="model-intro">
+        <p class="section-num">04 — The model</p>
+        <h2>Move the dials.</h2>
+        <p class="lead-para">
+          The interactive below combines the three numbers you have just
+          read — productivity deflation <em>d</em>, monetary expansion
+          <em>m</em>, and a chosen Bitcoin CAGR <em>r</em> — and projects
+          two savers' real purchasing power over a horizon you choose. The
+          baseline mirrors my base case above: 3% goods deflation, 7% M2
+          growth, 20% BTC CAGR, $100K lump sum plus $1,000 / month.
+        </p>
+      </section>
+
+      <section id="model" class="model">
+        <div class="controls">
+          <header class="controls-header">
+            <h2>Parameters</h2>
+            <button class="reset-btn" id="reset-btn" type="button">Reset to baseline</button>
+          </header>
+
+          <div class="control-group">
+            <label for="principal">
+              <span>Initial savings</span>
+              <output id="principal-out">$100,000</output>
+            </label>
+            <input
+              type="range"
+              id="principal"
+              min="0"
+              max="1000000"
+              step="5000"
+              value="100000"
+            />
+            <p class="hint">Lump sum held today, allocated entirely to one side or the other.</p>
+          </div>
+
+          <div class="control-group">
+            <label for="monthly">
+              <span>Monthly contribution</span>
+              <output id="monthly-out">$1,000</output>
+            </label>
+            <input
+              type="range"
+              id="monthly"
+              min="0"
+              max="10000"
+              step="100"
+              value="1000"
+            />
+            <p class="hint">Recurring deposit each month. The fiat saver lets it sit; the Bitcoin saver buys at that month's price (dollar-cost averaging).</p>
+          </div>
+
+          <div class="control-group">
+            <label for="years">
+              <span>Time horizon</span>
+              <output id="years-out">15 years</output>
+            </label>
+            <input type="range" id="years" min="10" max="20" step="1" value="15" />
+            <p class="hint">Window over which we project purchasing power.</p>
+          </div>
+
+          <div class="divider"><span>Macro regime</span></div>
+
+          <div class="control-group">
+            <label for="deflation">
+              <span>AI productivity deflation</span>
+              <output id="deflation-out">3.0% / yr</output>
+            </label>
+            <input
+              type="range"
+              id="deflation"
+              min="0"
+              max="10"
+              step="0.1"
+              value="3.0"
+            />
+            <p class="hint">
+              Annual fall in the real cost of producing goods and services as AI
+              compounds — the technology equivalent of Moore's Law spreading
+              into the broader economy.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label for="expansion">
+              <span>Monetary expansion (M2)</span>
+              <output id="expansion-out">7.0% / yr</output>
+            </label>
+            <input
+              type="range"
+              id="expansion"
+              min="0"
+              max="15"
+              step="0.1"
+              value="7.0"
+            />
+            <p class="hint">
+              Central-bank-driven growth in fiat money supply. The post-2008
+              long-run average for the US M2 aggregate is roughly 6–7%.
+            </p>
+          </div>
+
+          <div class="divider"><span>Bitcoin</span></div>
+
+          <div class="control-group">
+            <label for="btc-cagr">
+              <span>BTC nominal appreciation</span>
+              <output id="btc-cagr-out">25% / yr</output>
+            </label>
+            <input
+              type="range"
+              id="btc-cagr"
+              min="-10"
+              max="60"
+              step="1"
+              value="25"
+            />
+            <p class="hint">
+              Compound annual price change in USD. The 2014–2024 BTC CAGR was
+              roughly 50%; reasonable forward estimates compress meaningfully
+              as the asset matures.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label for="btc-vol">
+              <span>Volatility drag</span>
+              <output id="btc-vol-out">2.0% / yr</output>
+            </label>
+            <input
+              type="range"
+              id="btc-vol"
+              min="0"
+              max="10"
+              step="0.1"
+              value="2.0"
+            />
+            <p class="hint">
+              Approximate geometric drag from realised volatility. Subtracted
+              from the nominal CAGR. Set to zero for a frictionless view.
+            </p>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="kpi-row">
+            <article class="kpi">
+              <p class="kpi-label">Total contributed</p>
+              <p class="kpi-value" id="kpi-contributed">$280,000</p>
+              <p class="kpi-sub" id="kpi-contributed-sub">lump sum + 15 yrs × $1,000/mo</p>
+            </article>
+            <article class="kpi">
+              <p class="kpi-label">Effective fiat inflation</p>
+              <p class="kpi-value" id="kpi-inflation">3.9%</p>
+              <p class="kpi-sub">monetary expansion net of productivity</p>
+            </article>
+            <article class="kpi">
+              <p class="kpi-label">Fiat real value, end of horizon</p>
+              <p class="kpi-value" id="kpi-fiat-real">$56,200</p>
+              <p class="kpi-sub" id="kpi-fiat-loss">−43.8% purchasing power</p>
+            </article>
+            <article class="kpi">
+              <p class="kpi-label">Bitcoin real value, end of horizon</p>
+              <p class="kpi-value accent" id="kpi-btc-real">$1.42M</p>
+              <p class="kpi-sub" id="kpi-btc-multiple">14.2× the fiat saver</p>
+            </article>
+            <article class="kpi">
+              <p class="kpi-label">Break-even BTC CAGR</p>
+              <p class="kpi-value" id="kpi-breakeven">3.9%</p>
+              <p class="kpi-sub">to merely preserve purchasing power</p>
+            </article>
+          </div>
+
+          <div class="chart-card">
+            <header class="chart-header">
+              <h3>Real purchasing power over time</h3>
+              <div class="chart-toggle" role="tablist" aria-label="Chart scale">
+                <button class="active" data-scale="linear" role="tab">Linear</button>
+                <button data-scale="log" role="tab">Log</button>
+              </div>
+            </header>
+            <div class="chart-wrap">
+              <canvas id="chart" aria-label="Purchasing power chart"></canvas>
+              <div class="chart-tooltip" id="tooltip" hidden></div>
+            </div>
+            <p class="chart-note" id="chart-note">
+              Both lines are denominated in <em>today's dollars</em> — what
+              your savings would actually buy at the goods-basket price of that
+              future year.
+            </p>
+            <div class="hero-meta chart-legend">
+              <span><span class="dot" style="background: var(--color-fiat)"></span>Fiat saver</span>
+              <span><span class="dot" style="background: var(--color-btc)"></span>Bitcoin saver</span>
+              <span><span class="dot" style="background: var(--color-text-faint); border: 1px dashed var(--color-text-faint);"></span>Total contributed</span>
+            </div>
+          </div>
+
+          <div class="basket-card">
+            <header>
+              <h3>What it buys, year by year</h3>
+              <p>
+                A representative basket — a new mid-tier laptop, today
+                <span class="muted">($1,500)</span> — repriced under the deflation
+                rate. Quantity is how many units each saver could afford.
+              </p>
+            </header>
+            <div class="table-scroll">
+              <table id="basket-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Basket price</th>
+                    <th>Fiat balance (real)</th>
+                    <th>Units, fiat</th>
+                    <th>BTC balance (real)</th>
+                    <th>Units, BTC</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== MATH ============== -->
+      <section id="math" class="math-section">
+        <p class="section-num">05 — The math</p>
+        <h2>The math</h2>
+        <div class="math-grid">
+          <div class="math-block">
+            <p class="math-label">Effective fiat inflation</p>
+            <p class="formula">i = (1 + m) / (1 − d) − 1</p>
+            <p class="math-note">
+              <em>m</em> is monetary expansion, <em>d</em> is goods-and-services
+              deflation. When productivity outruns money creation, <em>i</em>
+              can go negative — fiat actually appreciates in goods terms.
+            </p>
+          </div>
+          <div class="math-block">
+            <p class="math-label">Real value of fiat savings</p>
+            <p class="formula">F<sub>real</sub>(t) = [F<sub>0</sub> + 12·c·t] · (1 + i)<sup>−t</sup></p>
+            <p class="math-note">
+              Lump sum <em>F<sub>0</sub></em> plus monthly contribution <em>c</em>
+              accumulating idly, then discounted by inflation. Contributions made
+              later in the horizon also lose less purchasing power — the model
+              tracks each one separately on a monthly cadence.
+            </p>
+          </div>
+          <div class="math-block">
+            <p class="math-label">Real value of Bitcoin savings</p>
+            <p class="formula">B<sub>real</sub>(t) = [B<sub>0</sub>·g<sup>t</sup> + Σ c·g<sup>t−k/12</sup>] · (1 + i)<sup>−t</sup></p>
+            <p class="math-note">
+              Where <em>g = 1 + r − v</em>. Each monthly purchase compounds for
+              its remaining months — the standard dollar-cost-averaging
+              accumulation, then discounted by the same inflation factor.
+            </p>
+          </div>
+          <div class="math-block">
+            <p class="math-label">Break-even BTC return</p>
+            <p class="formula">r* = i + v</p>
+            <p class="math-note">
+              The nominal CAGR Bitcoin must clear simply to preserve
+              purchasing power. Anything beyond it is real return.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== FAQ / GLOSSARY ============== -->
+      <section id="faq" class="faq">
+        <p class="section-num">06 — Glossary &amp; FAQ</p>
+        <h2>Plain-English answers to the questions this site usually raises.</h2>
+
+        <details class="faq-item" open>
+          <summary>What is GDP, in one paragraph?</summary>
+          <p>
+            Gross Domestic Product is the total dollar value of every good and
+            service an economy produces in a year. The standard formula is
+            <strong>GDP = C + I + G + (X − M)</strong> — Consumption,
+            Investment, Government spending, and net eXports (exports minus
+            iMports). In the United States, consumption alone is roughly 68%
+            of GDP. Nominal GDP is measured in current dollars; real GDP
+            strips out inflation. US nominal GDP in 2025 is about $30.5
+            trillion. Source: <a href="https://www.bea.gov/data/gdp/gross-domestic-product" target="_blank" rel="noopener">US Bureau of Economic Analysis</a>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>In a deflationary period, wouldn't M2 collapse to near zero?</summary>
+          <p>
+            Only in a <em>demand-driven</em> deflation — the 1930s scenario,
+            where bank failures caused the money supply to actually contract.
+            In a <em>supply-driven</em> deflation, the kind AI is producing,
+            M2 still grows. It just grows more slowly than productivity. The
+            US in 1865–1900 had M2 growth of 5–6% per year alongside
+            wholesale prices that fell 1–2% per year. The Fed today targets
+            +2% headline CPI, so it will deliberately keep M2 growing
+            <em>faster</em> than productivity gains in order to stay above
+            zero on its inflation print. That is why the model defaults to
+            +7% M2 even with +3% deflation.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why 20% BTC CAGR? The historical number is much higher.</summary>
+          <p>
+            The 2014–2024 trailing CAGR for Bitcoin was around 50% per year.
+            Going forward, two things compress that. First, base effects: a
+            $2T asset cannot grow at 50% for very long without becoming the
+            entire global economy. Second, volatility drag: realised vol
+            mathematically subtracts from compounded returns. The 20% figure
+            corresponds to the base-case path to a $200T market cap by 2046
+            — itself an aggressive but defensible target. The model lets you
+            sweep this dial from −10% to +60% to test your own view.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What's effective fiat inflation, and why isn't it just M2 minus deflation?</summary>
+          <p>
+            If money grows at <em>m</em> and the cost of goods falls at
+            <em>d</em>, the same dollar buys 1/(1−d) times as many goods at
+            unchanged supply, but there are (1+m) times as many dollars. The
+            effective inflation experienced by a saver is therefore
+            <strong>i = (1+m)/(1−d) − 1</strong>, slightly larger than the
+            simple difference m − (−d) because the two effects compound
+            multiplicatively rather than adding.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is volatility drag?</summary>
+          <p>
+            Geometric (compounded) returns are always lower than arithmetic
+            (average) returns when the asset is volatile. A 50% gain followed
+            by a 50% loss leaves you at 75 cents on the dollar, not even.
+            The drag is approximately <strong>σ² / 2</strong> where σ is
+            annualised standard deviation of returns. For Bitcoin's historical
+            ~70% volatility, that is a meaningful 20%+ drag — but realised
+            volatility has been falling as the asset matures, so the model
+            uses a conservative 2% default.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is this investment advice?</summary>
+          <p>
+            No. It is a clean toy model that exposes its assumptions as
+            sliders, so the reader can replace any of them with their own
+            view. The output is a comparison of two compounding processes
+            — nothing more.
+          </p>
+        </details>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          A heuristic model. Not investment advice. Built with adjustable
+          parameters so the assumptions are visible — change them.
+        </p>
+        <p class="footer-sources">
+          Data: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> ·
+          <a href="https://www.bea.gov" target="_blank" rel="noopener">US BEA</a> ·
+          <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank</a> ·
+          <a href="https://www.gold.org" target="_blank" rel="noopener">World Gold Council</a> ·
+          <a href="https://www.federalreservehistory.org" target="_blank" rel="noopener">Fed History</a>
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
